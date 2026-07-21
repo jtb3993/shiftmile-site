@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftMile, automatic mileage and earnings for UK drivers</title>
+<meta name="description" content="ShiftMile tracks every mile of your rideshare or delivery shift automatically. HMRC allowance, earnings, fuel cost, all on your phone, nothing in the cloud.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EFF1ED;
+    --ink: #14181B;
+    --ink-secondary: #5B6360;
+    --ink-muted: #8A908C;
+    --green: #0E9E68;
+    --green-deep: #0A8F5E;
+    --green-bright: #16B87C;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .bloom {
+    position: fixed; pointer-events: none; z-index: 0;
+    width: 480px; height: 480px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(22,184,124,.22), transparent 70%);
+  }
+  .bloom-1 { top: -140px; left: -100px; }
+  .bloom-2 { top: 480px; right: -180px; opacity: .6; }
+  main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 28px 0 0; }
+  header svg { width: 44px; height: 44px; border-radius: 12px; }
+  header .name { font-size: 22px; font-weight: 900; letter-spacing: -.01em; }
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 64px 0 40px; }
+  .hero-copy { flex: 1 1 420px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 58px); font-weight: 900; letter-spacing: -.03em; line-height: 1.04; }
+  .hero h1 .accent { color: var(--green-deep); }
+  .hero p { margin-top: 18px; font-size: 19px; font-weight: 600; color: var(--ink-secondary); line-height: 1.5; max-width: 480px; }
+  .cta-row { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .cta {
+    display: inline-block; padding: 16px 32px; border-radius: 100px;
+    background: var(--green); color: #fff; text-decoration: none;
+    font-size: 18px; font-weight: 900;
+    box-shadow: 0 12px 26px rgba(14,158,104,.35);
+  }
+  .cta.secondary { background: rgba(255,255,255,.7); color: var(--ink); border: 1px solid rgba(20,24,27,.12); box-shadow: none; }
+  .coming { font-size: 14px; font-weight: 700; color: var(--ink-muted); }
+  .hero-shots { flex: 1 1 320px; display: flex; gap: 18px; justify-content: center; }
+  .hero-shots img {
+    width: min(46%, 230px); border-radius: 26px;
+    border: 1px solid rgba(0,0,0,.06);
+    box-shadow: 0 30px 60px rgba(26,38,30,.22);
+  }
+  .hero-shots img:last-child { margin-top: 44px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 40px 0 24px; }
+  .feature {
+    background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.7);
+    border-radius: 24px; padding: 26px 24px;
+    box-shadow: 0 10px 30px rgba(26,38,30,.07);
+  }
+  .feature svg { width: 30px; height: 30px; stroke: var(--green-deep); }
+  .feature h3 { margin-top: 14px; font-size: 18px; font-weight: 900; }
+  .feature p { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--ink-secondary); line-height: 1.5; }
+  .privacy-band {
+    margin: 40px 0; border-radius: 28px; padding: 36px 32px;
+    background: rgba(22,184,124,.10); border: 1px solid rgba(22,184,124,.25);
+  }
+  .privacy-band h2 { font-size: 26px; font-weight: 900; letter-spacing: -.02em; }
+  .privacy-band p { margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--ink-secondary); max-width: 640px; line-height: 1.55; }
+  .privacy-band a { color: var(--green-deep); font-weight: 800; }
+  footer { padding: 32px 0 48px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; color: var(--ink-muted); font-size: 14px; font-weight: 600; }
+  footer a { color: var(--ink-secondary); font-weight: 800; text-decoration: none; }
+  footer a:hover { color: var(--green-deep); }
+  @media (max-width: 640px) {
+    .hero { padding-top: 40px; }
+    .hero-shots img:last-child { margin-top: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="bloom bloom-1"></div>
+<div class="bloom bloom-2"></div>
+<main>
+  <header>
+    <svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#0A7A50"/><stop offset="1" stop-color="#16B87C"/>
+      </linearGradient></defs>
+      <rect width="108" height="108" rx="24" fill="url(#g)"/>
+      <path d="M37,73 C 51,73 43,55 54,51 C 65,47 57,35 68,33" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="37" cy="73" r="6" fill="#fff"/>
+      <circle cx="68" cy="33" r="9" fill="#fff"/>
+      <circle cx="68" cy="33" r="3.8" fill="#0E9E68"/>
+    </svg>
+    <span class="name">ShiftMile</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Every mile, tracked <span class="accent">automatically.</span></h1>
+      <p>ShiftMile is built for UK rideshare and delivery drivers. Go online in your driver app and recording starts. Go offline and it stops. Mileage, routes, earnings, and your HMRC claim, all without pressing a button.</p>
+      <div class="cta-row">
+        <a class="cta" href="#" aria-disabled="true">Google Play</a>
+        <span class="coming">Coming soon to the Play Store</span>
+      </div>
+    </div>
+    <div class="hero-shots">
+      <img src="assets/screen-home.png" alt="ShiftMile home screen showing shift status, mileage, and weekly summary">
+      <img src="assets/screen-stats.png" alt="ShiftMile stats screen showing tax year allowance progress and driving heatmap">
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 C 8 18 6 10 12 9 C 18 8 16 4 20 4"/><circle cx="4" cy="18" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="4" r="2" fill="currentColor" stroke="none"/></svg>
+      <h3>Hands-free tracking</h3>
+      <p>ShiftMile notices when your driver app goes online and records every mile with GPS until your shift ends, even ending it for you when you get home.</p>
+    </div>
+    <div class="feature">
+      <span style="display:block;font-size:30px;line-height:30px;font-weight:900;color:var(--green-deep);">£</span>
+      <h3>Earnings, detected</h3>
+      <p>Payment notifications from your driver app are read on your phone and turned into per-shift earnings, with one tap to adjust.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l4-8 4 5 4-9"/></svg>
+      <h3>HMRC claim, live</h3>
+      <p>The 45p and 25p mileage allowance is worked out shift by shift, with a running view of the 10,000 mile threshold across the tax year.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 3 21h12l-2-9M5 12V5a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v7M5 12h8M17 8h2a2 2 0 0 1 2 2v7a2 2 0 1 1-4 0v-3"/></svg>
+      <h3>True cost per mile</h3>
+      <p>Tell ShiftMile your car's mpg and fuel price and every shift shows estimated fuel cost and net earnings, not just the gross figure.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      <h3>Records that count</h3>
+      <p>Export a clean CSV or a mileage-log PDF for your self-assessment records, and keep a full JSON backup of everything.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <h3>Private by design</h3>
+      <p>No account, no cloud, no analytics. Your routes and earnings live in the app on your phone and nowhere else.</p>
+    </div>
+  </section>
+
+  <section class="privacy-band">
+    <h2>Your data stays yours</h2>
+    <p>ShiftMile has no server. Location is recorded only while you are on shift, notification content is processed on the device and never stored, and deleting the app deletes everything. Read the full <a href="privacy.html">privacy policy</a>.</p>
+  </section>
+
+  <footer>
+    <span>ShiftMile, made in the UK by a driver, for drivers.</span>
+    <span>
+      <a href="privacy.html">Privacy policy</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:poddlepettoys@gmail.com">Support</a>
+    </span>
+  </footer>
+</main>
+</body>
+</html>
